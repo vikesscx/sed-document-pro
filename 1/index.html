@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СЭД «ДокументПро» — Система электронного документооборота</title>
+  <!-- Подключение шрифта Inter из Google Fonts (Задание 1.3) -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 1. Шапка сайта -->
+  <header class="header">
+    <figure class="logo">
+      <img src="https://placehold.co" alt="Логотип системы электронного документооборота ДокументПро">
+      <figcaption>ДокументПро</figcaption>
+    </figure>
+    <p class="user-info">Сотрудник: <strong>Смирнова А.В.</strong></p>
+  </header>
+
+  <!-- 2. Боковая навигация -->
+  <nav class="sidebar" aria-label="Основная навигация">
+    <ul class="nav-list">
+      <li><a href="#documents" class="nav-link active">Все документы</a></li>
+      <li><a href="#incoming" class="nav-link">Входящие</a></li>
+      <li><a href="#outgoing" class="nav-link">Исходящие</a></li>
+      <li><a href="#approvals" class="nav-link">На согласовании</a></li>
+      <li><a href="#employees" class="nav-link">Сотрудники</a></li>
+    </ul>
+  </nav>
+
+  <!-- 3. Основная область контента -->
+  <main class="main-content">
+    
+    <!-- Секция с таблицей документов (требование 1.2) -->
+    <section id="documents-section" class="content-section">
+      <h1>Реестр документов</h1>
+      
+      <table class="data-table">
+        <caption>Список входящих и исходящих документов организации</caption>
+        <thead>
+          <tr>
+            <th scope="col">Номер</th>
+            <th scope="col">Название и описание</th>
+            <th scope="col">Тип</th>
+            <th scope="col">Дата создания</th>
+            <th scope="col">Статус</th>
+            <th scope="col">Отдел</th>
+          </tr>
+        </thead>
+        <!-- Сюда JS будет вставлять строки <tr> (пока пусто) -->
+        <tbody id="documents-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- Секция для карточек согласований (2-я сущность) -->
+    <section id="approvals-section" class="content-section">
+      <h2>Листы согласования</h2>
+      <!-- Сюда JS вставит список <article> -->
+      <ul id="approvals-list" class="cards-grid"></ul>
+    </section>
+
+  </main>
+
+  <!-- 4. Дополнительная боковая панель (сводка или сотрудники - 3-я сущность) -->
+  <aside class="aside-panel">
+    <h2>Участники СЭД</h2>
+    <ul id="employees-list" class="employees-list"></ul>
+  </aside>
+
+  <!-- 5. Подвал -->
+  <footer class="footer">
+    <address>
+      Служба поддержки СЭД: <a href="mailto:support@docpro.ru">support@docpro.ru</a>
+    </address>
+    <p>&copy; <time datetime="2026">2026</time> Система электронного документооборота.</p>
+  </footer>
+
+  <!-- Подключаем главный JS-файл как модуль (type="module") -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
